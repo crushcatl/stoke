@@ -1,0 +1,116 @@
+<h2>设计总结 & 确认</h2>
+<p class="subtitle">基于我们讨论的所有决策，以下是完整方案</p>
+
+<div class="section">
+  <h3>技术架构</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="mockup">
+      <div class="mockup-header">前端</div>
+      <div class="mockup-body">
+        <p><strong>PySide6 (Qt)</strong></p>
+        <p>Widgets + QSS 样式，Windows 原生体验</p>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">数据层</div>
+      <div class="mockup-body">
+        <p><strong>SQLite</strong> 本地数据库</p>
+        <p>缓存历史排名数据，支持跨期对比</p>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">数据来源</div>
+      <div class="mockup-body">
+        <p><strong>免费API</strong></p>
+        <p>新闻：NewsAPI / 聚合数据</p>
+        <p>A股：Tushare / Akshare</p>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">更新机制</div>
+      <div class="mockup-body">
+        <p><strong>启动自动刷新 + 手动按钮</strong></p>
+        <p>状态栏显示最后更新时间</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>界面结构</h3>
+  <div style="border:1px solid #e5e7eb;border-radius:8px;padding:20px;background:#fff;">
+    <div style="text-align:center;padding:8px;background:#4f46e5;color:#fff;border-radius:6px;margin-bottom:12px;font-weight:600;">标题栏 - 新闻热点 & A股资金流向</div>
+    <div style="display:flex;gap:12px;">
+      <div style="flex:1;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div style="border:2px solid #4f46e5;border-radius:6px;padding:12px;text-align:center;">
+            <div style="font-weight:700;font-size:14px;">今日新闻热点</div>
+            <div style="font-size:12px;color:#6b7280;">TOP 10</div>
+          </div>
+          <div style="border:1px solid #e5e7eb;border-radius:6px;padding:12px;text-align:center;">
+            <div style="font-weight:600;font-size:14px;">今日A股资金</div>
+            <div style="font-size:12px;color:#6b7280;">TOP 10 板块</div>
+          </div>
+          <div style="border:1px solid #e5e7eb;border-radius:6px;padding:12px;text-align:center;">
+            <div style="font-weight:600;font-size:14px;">本周新闻热点</div>
+            <div style="font-size:12px;color:#6b7280;">TOP 10</div>
+          </div>
+          <div style="border:1px solid #e5e7eb;border-radius:6px;padding:12px;text-align:center;">
+            <div style="font-weight:600;font-size:14px;">本周A股资金</div>
+            <div style="font-size:12px;color:#6b7280;">TOP 10 板块</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="border:1px solid #e5e7eb;border-radius:6px;padding:12px;text-align:center;">
+            <div style="font-weight:600;font-size:14px;">本月新闻热点</div>
+            <div style="font-size:12px;color:#6b7280;">TOP 10</div>
+          </div>
+          <div style="border:1px solid #e5e7eb;border-radius:6px;padding:12px;text-align:center;">
+            <div style="font-weight:600;font-size:14px;">本月A股资金</div>
+            <div style="font-size:12px;color:#6b7280;">TOP 10 板块</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:#6b7280;">
+      <span>最后更新: 2026-04-29 14:30</span>
+      <span style="padding:4px 12px;background:#4f46e5;color:#fff;border-radius:4px;">刷新数据</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>模块清单</h3>
+  <table style="width:100%;border-collapse:collapse;">
+    <tr style="background:#f9fafb;">
+      <th style="padding:8px;text-align:left;border-bottom:1px solid #e5e7eb;">模块</th>
+      <th style="padding:8px;text-align:left;border-bottom:1px solid #e5e7eb;">功能</th>
+      <th style="padding:8px;text-align:left;border-bottom:1px solid #e5e7eb;">技术</th>
+    </tr>
+    <tr>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">新闻采集器</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">拉取国内+国际新闻，计算热度排名</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">requests + NewsAPI</td>
+    </tr>
+    <tr>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">股市数据采集器</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">拉取A股板块资金流入/流出排名</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">Akshare / Tushare</td>
+    </tr>
+    <tr>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">数据存储</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">SQLite CRUD，日/周/月聚合查询</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">sqlite3</td>
+    </tr>
+    <tr>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">仪表盘首页</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">6张概览卡片，点击进详情</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">PySide6 QWidget</td>
+    </tr>
+    <tr>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">排名详情页</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">TOP10列表，含排名变化指示</td>
+      <td style="padding:8px;border-bottom:1px solid #e5e7eb;">PySide6 QListWidget</td>
+    </tr>
+  </table>
+</div>

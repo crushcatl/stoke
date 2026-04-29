@@ -1,0 +1,86 @@
+<h2>导航布局方案</h2>
+<p class="subtitle">用户如何在不同时间维度（日/周/月）和内容类型（新闻/股市）之间切换？</p>
+
+<div class="section">
+  <h3>方案对比</h3>
+</div>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:24px;background:var(--bg-secondary);border-radius:8px;">
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <div style="padding:6px 14px;background:#4f46e5;color:#fff;border-radius:6px;font-size:13px;">每日</div>
+        <div style="padding:6px 14px;background:#e5e7eb;border-radius:6px;font-size:13px;">每周</div>
+        <div style="padding:6px 14px;background:#e5e7eb;border-radius:6px;font-size:13px;">每月</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <div style="padding:6px 14px;background:#f3f4f6;border-radius:6px;font-size:13px;">新闻热点</div>
+        <div style="padding:6px 14px;background:#f3f4f6;border-radius:6px;font-size:13px;">A股资金</div>
+      </div>
+      <div style="display:flex;gap:12px;">
+        <div style="flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:12px;">
+          <div style="font-weight:600;margin-bottom:8px;">今日热点 TOP10</div>
+          <div style="font-size:12px;color:#6b7280;">1. 新闻标题...</div>
+          <div style="font-size:12px;color:#6b7280;">2. 新闻标题...</div>
+          <div style="font-size:12px;color:#6b7280;">3. 新闻标题...</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A - 双层Tab切换</h3>
+      <p>顶部时间Tab + 内容类型Tab，点击即切换内容区域。经典简洁，操作路径最短。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:24px;background:var(--bg-secondary);border-radius:8px;">
+      <div style="display:flex;gap:12px;">
+        <div style="width:160px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:12px;">
+          <div style="font-weight:600;margin-bottom:8px;font-size:13px;">导航</div>
+          <div style="font-size:12px;padding:4px 8px;background:#4f46e5;color:#fff;border-radius:4px;margin-bottom:4px;">每日新闻</div>
+          <div style="font-size:12px;padding:4px 8px;margin-bottom:4px;">每周新闻</div>
+          <div style="font-size:12px;padding:4px 8px;margin-bottom:4px;">每月新闻</div>
+          <div style="font-size:12px;padding:4px 8px;margin-bottom:4px;">每日股市</div>
+          <div style="font-size:12px;padding:4px 8px;margin-bottom:4px;">每周股市</div>
+          <div style="font-size:12px;padding:4px 8px;">每月股市</div>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:12px;">
+          <div style="font-weight:600;margin-bottom:8px;">每日新闻 TOP10</div>
+          <div style="font-size:12px;color:#6b7280;">1. ...</div>
+          <div style="font-size:12px;color:#6b7280;">2. ...</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B - 左侧导航栏</h3>
+      <p>侧边栏列出所有6个视图（3时间×2类型），一目了然，适合频繁切换。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:24px;background:var(--bg-secondary);border-radius:8px;">
+      <div style="display:flex;gap:12px;">
+        <div style="flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div style="font-weight:600;font-size:14px;">仪表盘总览</div>
+            <div style="font-size:11px;color:#6b7280;">2026-04-29</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="border:1px solid #e5e7eb;border-radius:4px;padding:8px;">
+              <div style="font-weight:600;font-size:12px;">今日新闻TOP3</div>
+              <div style="font-size:11px;">1. xxx 2. xxx 3. xxx</div>
+            </div>
+            <div style="border:1px solid #e5e7eb;border-radius:4px;padding:8px;">
+              <div style="font-weight:600;font-size:12px;">今日资金TOP3</div>
+              <div style="font-size:11px;">1. xxx 2. xxx 3. xxx</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C - 仪表盘首页 + 切换</h3>
+      <p>首页展示所有维度概览卡片，点击卡片进入详情页。信息密度高，一屏看清全貌。</p>
+    </div>
+  </div>
+</div>
