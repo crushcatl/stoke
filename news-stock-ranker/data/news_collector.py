@@ -2,6 +2,14 @@ from datetime import date
 import requests
 from utils.config import NEWS_API_KEY, NEWSAPI_URL
 
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+
+
+def _get_session():
+    s = requests.Session()
+    s.trust_env = False
+    return s
+
 
 def fetch_newsapi(category: str = "general", page_size: int = 10) -> list[dict]:
     if not NEWS_API_KEY:
@@ -14,7 +22,7 @@ def fetch_newsapi(category: str = "general", page_size: int = 10) -> list[dict]:
             "pageSize": page_size,
             "language": "en",
         }
-        resp = requests.get(f"{NEWSAPI_URL}/top-headlines", params=params, timeout=15)
+        resp = _get_session().get(f"{NEWSAPI_URL}/top-headlines", params=params, timeout=15)
         resp.raise_for_status()
         data = resp.json()
         articles = data.get("articles", [])
@@ -36,8 +44,7 @@ def fetch_cn_news() -> list[dict]:
     try:
         url = "https://np-listapi.eastmoney.com/comm/web/getNewsList"
         params = {"client": "web", "bizid": "1", "needInteractData": "0", "page_size": "10"}
-        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-        resp = requests.get(url, params=params, headers=headers, timeout=15)
+        resp = _get_session().get(url, params=params, headers=HEADERS, timeout=15)
         resp.raise_for_status()
         data = resp.json()
         articles = data.get("data", {}).get("list", [])
